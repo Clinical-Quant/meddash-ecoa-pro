@@ -2,6 +2,14 @@
 
 All notable changes to Meddash eCOA Pro are recorded here. Steps refer to the module map in the README.
 
+## 2026-12-06 - S6: UAT and validation kit
+
+- UAT script library (`uat/scripts/`): 24 scripts in four JSON files, six per built module area (instrument engine, patient app, site portal, translation workflow), in a fixed field set shaped on the `uat_script` table (script_code, title, module, preconditions, steps, expected_results) plus the linked plan requirement and, where one exists, the automated tests that execute the script. Twenty scripts map to automated tests; four are manual by design (clinician content review of a definition, on-device diary walkthrough, monitor audit review, native-speaker cognitive debriefing).
+- Execution log (`uat/execution-log.md`): the four module suites were re-run for this step - engine 18, patient 7, site 5, translation 6; 36 tests, 36 pass, 0 fail on Node v24.22.1 - and the results recorded per script in `uat_run` shape (run by the automated suite, run date 2026-12-06, evidence as test file and test name). The four manual scripts are recorded as "not executed - manual script"; no pass is claimed for work that did not happen. A blank run-record template is included for future executions.
+- Traceability matrix (`uat/traceability.md`): every S1 to S5 requirement area traced to its UAT scripts and automated tests, with gaps stated plainly - no coverage executes against a live database (schema, audit trigger and row-level security policies untested), reminders are computed but never delivered, the query and screenshot-checklist shapes are documented extensions without schema tables, and only one target language (French) exists as a worked example.
+- Device provisioning (`sop/device-provisioning.md` and `demo-data/device-register-demo.csv`): an SOP covering purpose, scope, roles, the register fields from the `device_register` table (with operating system and app version recorded alongside), provisioning and issue procedures, return with sync check before wipe, lost-device handling, and monthly register upkeep. The demo register holds five invented rows across two sites and four statuses. Demo data only, no PHI.
+- The `uat/.gitkeep` and `sop/.gitkeep` placeholders are removed, superseded by the real content.
+
 ## 2026-12-06 - S5: Translation workflow
 
 - String extraction (`app/i18n/strings.ts`): every translatable string in an S2 instrument definition (instrument title, item labels, item instructions when the definition carries them, option labels) becomes a `translation_string` record with a stable key derived from the item and option ids, so the same definition always produces the same key set - the demo diary produces 30. `applyTranslations` fills translations in from a key-to-text map and throws on a key that matches no string; `setStringStatus` walks the review lifecycle and `translationCoverage` counts a set by status.
