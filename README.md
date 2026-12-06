@@ -1,0 +1,71 @@
+# Meddash eCOA Pro
+
+An open-source MVP for electronic Clinical Outcome Assessment (eCOA): the systems a clinical trial uses to capture how a patient is doing, on a device instead of on paper.
+
+It covers the four outcome assessment types:
+
+| Type | Who reports | Example |
+|---|---|---|
+| PRO | The patient | Daily symptom diary, pain score |
+| ClinRO | The clinician | Clinician-rated assessment at a visit |
+| ObsRO | A caregiver or observer | Parent reports a child's sleep |
+| PerfO | A measured task | Timed walk test recorded on a tablet |
+
+## Status
+
+Step S1 of 8 is built: foundation only (architecture, data model, database schema, repo skeleton). The working modules land step by step per the map below.
+
+## Module map
+
+| Step | Module | Contents |
+|---|---|---|
+| S1 | Foundation | Repo, architecture note, data model, audit-trail design |
+| S2 | Instrument engine | Questionnaire builder: PRO diary, ClinRO form, NRS/VAS scales, branching logic, visit windows, scoring |
+| S3 | Patient app | Diary entry, reminders, offline entry, compliance view |
+| S4 | Site portal | Subject management, ClinRO entry, query/issue log |
+| S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off |
+| S6 | UAT and validation kit | UAT script library, execution log, validation record templates, device-provisioning SOP and register template |
+| S7 | Data and docs | Data-transfer exports (CSV, CDISC-shaped), eTMF index export, full deploy guide, demo study with sample data, one-command deploy |
+| S8 | Launch pack | GitHub release v0.1, launch posts, explainer |
+
+## Honest framing - read this first
+
+Meddash eCOA Pro is a research and education MVP. It is NOT a validated system for regulated production trials. Do not use it to collect data in a real clinical trial, and do not put real patient data or any protected health information (PHI) in it. Demo data only.
+
+It exists so the end-to-end eCOA workflow - instrument configuration, branching logic, linguistic validation, screenshot review, UAT, audit trail, data export - can be studied, forked, deployed and inspected in the open. A production eCOA system additionally requires formal computer system validation, vendor qualification, and regulatory compliance work that this MVP does not claim.
+
+## Stack
+
+- Web app: React + TypeScript, one codebase, role-based views (patient, site/clinician, sponsor/coordinator)
+- Backend: Supabase (Postgres, auth, row-level security)
+- Self-host option: Docker
+- Exports: CSV and CDISC-shaped datasets
+- Audit trail: every create and update carries actor, timestamp, and before/after state
+
+See [docs/architecture.md](docs/architecture.md) and [docs/data-model.md](docs/data-model.md).
+
+## Deploy overview
+
+Full deploy guide lands at S7. In outline:
+
+1. Create a Supabase project (or use the self-host Docker stack).
+2. Apply `db/schema.sql` to the Postgres database.
+3. Load the demo study from `demo-data/` (arrives at S7).
+4. Configure the web app with the project URL and anon key, then run it.
+
+## Repository layout
+
+| Path | Contents |
+|---|---|
+| `app/patient` | Patient-facing diary app (S3) |
+| `app/site` | Site and clinician portal (S4) |
+| `app/sponsor` | Sponsor and coordinator dashboard (S2, S5) |
+| `db` | Postgres/Supabase schema |
+| `docs` | Architecture and data model |
+| `uat` | UAT scripts, run logs, validation records (S6) |
+| `sop` | Standard operating procedures, including device provisioning (S6) |
+| `demo-data` | Demo study and sample data, no PHI (S7) |
+
+## License
+
+MIT. See [LICENSE](LICENSE).
