@@ -1,0 +1,6 @@
+device_id,device_type,os,serial_number,site_code,subject_code,provisioned_date,app_version,status
+DEV-DEMO-001,tablet,Android 14,SN-DEMO-1001,SITE-01,DEMO-001,2026-11-30,0.1.0,issued
+DEV-DEMO-002,tablet,Android 14,SN-DEMO-1002,SITE-01,,2026-11-30,0.1.0,in_stock
+DEV-DEMO-003,provisioned_handset,iOS 18,SN-DEMO-1003,SITE-01,DEMO-002,2026-12-01,0.1.0,issued
+DEV-DEMO-004,phone,Android 13,SN-DEMO-1004,SITE-02,DEMO-101,2026-12-02,0.1.0,returned
+DEV-DEMO-005,tablet,Android 14,SN-DEMO-1005,SITE-02,,2026-12-02,0.1.0,retired
