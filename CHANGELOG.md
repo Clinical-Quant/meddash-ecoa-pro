@@ -2,6 +2,14 @@
 
 All notable changes to Meddash eCOA Pro are recorded here. Steps refer to the module map in the README.
 
+## 2026-12-06 - S4: Site portal
+
+- Subject management (`app/site/subjects.ts`): enrolment of code-only demo subjects (no PHI fields anywhere) with the study-wide unique-code rule and the anchor date stored as enrolled_on; a per-site listing that resolves each subject's visit windows from their own anchor date and reports every visit as upcoming, open, completed or missed; completion and withdrawal close-out with final-state protection. Every mutation appends an audit-shaped record (the `audit_log` shape: action, actor, before and after state) to the registry trail.
+- ClinRO entry (`app/site/clinro.ts`): the clinician completion flow reuses the patient app's session module end to end - visible items only, engine validation, engine scoring, window enforced at submission - and produces a response record shaped like the `response` table with submitted_by_role = clinician. The session module's response record now carries the data model's full role set (patient, clinician, observer; patient stays the default) so both portals share one record shape.
+- Issue and query log (`app/site/queries.ts`): field-level data queries against a subject, a response, or one item in a response, with an open, answered, closed lifecycle (an open query cannot be closed unanswered) and a full status history on each query. The S1 data model has no query table, so the query shape is a documented S4 extension in the TypeScript layer only; `db/schema.sql` is unchanged.
+- Tests (`app/site/site.test.ts`): 5 tests over enrolment and per-site listing with schedule states, withdrawal reflected in the listing and the audit trail, a ClinRO completion against the demo clinician rating (hand-computed domain means 2.5, 3 and 2, total 15), a query raised, answered and closed with its status history, and an out-of-window ClinRO submission rejected. Run with the Node 24 built-in test runner, no dependencies. The S2 engine (18) and S3 patient (7) suites still pass.
+- Documentation (`docs/site-portal.md`): the three functions, the query extension note with its natural schema landing spot, and the ties back to the data model.
+
 ## 2026-12-06 - S3: Patient app
 
 - Session model (`app/patient/session.ts`): a diary task built from a subject, an instrument definition and an anchor date, with the visit window resolved by the engine and an upcoming/open/closed state; a completion flow that steps through visible items only, validates and scores with the engine, rejects submission outside the window, and produces a response record shaped exactly like the `response` table (answers pruned to visible items, primary rule in `score`, all rule results in `scores`).
