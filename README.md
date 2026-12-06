@@ -13,7 +13,7 @@ It covers the four outcome assessment types:
 
 ## Status
 
-Steps S1, S2, S3, S4, S5 and S6 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests), the patient app (diary flow, offline outbox, reminders, compliance), the site portal (subject management, ClinRO entry, query log), the translation workflow (string extraction, ISPOR step tracker, screenshot review) and the UAT and validation kit (script library, execution log, traceability matrix, device-provisioning SOP). The remaining modules land step by step per the map below.
+Steps S1, S2, S3, S4, S5, S6 and S7 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests), the patient app (diary flow, offline outbox, reminders, compliance), the site portal (subject management, ClinRO entry, query log), the translation workflow (string extraction, ISPOR step tracker, screenshot review), the UAT and validation kit (script library, execution log, traceability matrix, device-provisioning SOP) and the data exports with the deployment guide (flat and long CSV transfers, SDTM-shaped QS dataset, eTMF index, worked demo study). The remaining module lands per the map below.
 
 ## Module map
 
@@ -25,7 +25,7 @@ Steps S1, S2, S3, S4, S5 and S6 of 8 are built: the foundation (architecture, da
 | S4 | Site portal | Subject management, ClinRO entry, query/issue log - built |
 | S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off - built |
 | S6 | UAT and validation kit | UAT script library, execution log, validation record templates, device-provisioning SOP and register template - built |
-| S7 | Data and docs | Data-transfer exports (CSV, CDISC-shaped), eTMF index export, full deploy guide, demo study with sample data, one-command deploy |
+| S7 | Data and docs | Data-transfer exports (CSV, CDISC-shaped), eTMF index export, full deploy guide, demo study with sample data, one-command deploy - built |
 | S8 | Launch pack | GitHub release v0.1, launch posts, explainer |
 
 ## Honest framing - read this first
@@ -94,14 +94,25 @@ Run the full automated evidence base:
 node --test app/engine/engine.test.ts app/patient/patient.test.ts app/site/site.test.ts app/i18n/i18n.test.ts
 ```
 
+## Data exports and demo study (S7)
+
+The exports in `app/exports/` turn response records into the files a study team ships: a flat CSV (one row per response, one column per scoring rule), a long CSV (one row per item answer, with display labels and per-item scores from the engine itself), an SDTM-shaped QS dataset (submitted and locked responses only), and an eTMF index of the study's document artefacts. The QS dataset is SDTM-shaped for education - it is not a validated CDISC submission dataset, and the mapping notes in [docs/data-exports.md](docs/data-exports.md) say exactly where it falls short, including a QSTESTCD collision the tests make visible. A complete worked demo study - one fictional study, two sites, five subjects, twelve completed responses produced by running the real S3 and S4 flows - ships in [demo-data/demo-study.md](demo-data/demo-study.md) with its records in `demo-data/demo-responses.json`.
+
+Run the exports tests:
+
+```
+node --test app/exports/exports.test.ts
+```
+
 ## Deploy overview
 
-Full deploy guide lands at S7. In outline:
+The full deploy guide is [docs/deployment.md](docs/deployment.md), including the standing warning that this MVP must not hold real patient data or run a regulated production trial. In outline:
 
 1. Create a Supabase project (or use the self-host Docker stack).
 2. Apply `db/schema.sql` to the Postgres database.
-3. Load the demo study from `demo-data/` (arrives at S7).
-4. Configure the web app with the project URL and anon key, then run it.
+3. Complete the row-level security policy stubs before any real use - the guide is explicit about this.
+4. Load the demo study from `demo-data/`.
+5. Configure the web app with the project URL and anon key, then run it.
 
 ## Repository layout
 
@@ -111,9 +122,10 @@ Full deploy guide lands at S7. In outline:
 | `app/site` | Site and clinician portal (S4) |
 | `app/sponsor` | Sponsor and coordinator dashboard |
 | `app/engine` | Instrument engine: definition format, runtime, tests (S2) |
+| `app/exports` | Data exports: flat and long CSV, SDTM-shaped QS, eTMF index (S7) |
 | `app/i18n` | Translation workflow: string extraction, ISPOR tracker, screenshot review (S5) |
 | `db` | Postgres/Supabase schema |
-| `docs` | Architecture, data model, instrument engine, patient app, site portal and translation workflow |
+| `docs` | Architecture, data model, instrument engine, patient app, site portal, translation workflow, data exports and deployment |
 | `uat` | UAT scripts, run logs, validation records (S6) |
 | `sop` | Standard operating procedures, including device provisioning (S6) |
 | `demo-data` | Demo instruments (S2), the French translation worked example (S5), the demo device register (S6) and demo study sample data, no PHI (S7) |
