@@ -1,0 +1,604 @@
+{
+  "study": {
+    "id": "study-demo-101",
+    "name": "Daily Symptoms and Functioning in Chronic Low Back Pain (Demo Study)",
+    "protocolNumber": "DEMO-101",
+    "phase": "Phase 2",
+    "sponsorName": "Meddash Demo Sponsorship (fictional)",
+    "status": "active",
+    "defaultLanguage": "en"
+  },
+  "sites": [
+    {
+      "id": "site-101",
+      "studyId": "study-demo-101",
+      "siteNumber": "101",
+      "name": "Northgate Demo Clinic, Toronto (fictional)",
+      "country": "Canada",
+      "language": "en",
+      "status": "active"
+    },
+    {
+      "id": "site-102",
+      "studyId": "study-demo-101",
+      "siteNumber": "102",
+      "name": "Riverside Demo Clinic, Montreal (fictional)",
+      "country": "Canada",
+      "language": "en",
+      "status": "active"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "subject-101-001",
+      "studyId": "study-demo-101",
+      "siteId": "site-101",
+      "subjectCode": "101-001",
+      "status": "completed",
+      "enrolledOn": "2026-11-02"
+    },
+    {
+      "id": "subject-101-002",
+      "studyId": "study-demo-101",
+      "siteId": "site-101",
+      "subjectCode": "101-002",
+      "status": "enrolled",
+      "enrolledOn": "2026-11-02"
+    },
+    {
+      "id": "subject-101-003",
+      "studyId": "study-demo-101",
+      "siteId": "site-101",
+      "subjectCode": "101-003",
+      "status": "enrolled",
+      "enrolledOn": "2026-11-04"
+    },
+    {
+      "id": "subject-102-001",
+      "studyId": "study-demo-101",
+      "siteId": "site-102",
+      "subjectCode": "102-001",
+      "status": "enrolled",
+      "enrolledOn": "2026-11-03"
+    },
+    {
+      "id": "subject-102-002",
+      "studyId": "study-demo-101",
+      "siteId": "site-102",
+      "subjectCode": "102-002",
+      "status": "withdrawn",
+      "enrolledOn": "2026-11-03"
+    }
+  ],
+  "visits": [
+    {
+      "id": "daily_diary",
+      "studyId": "study-demo-101",
+      "name": "Daily Diary",
+      "sequence": 1,
+      "dayOffset": 0
+    },
+    {
+      "id": "week_4",
+      "studyId": "study-demo-101",
+      "name": "Week 4",
+      "sequence": 2,
+      "dayOffset": 28
+    }
+  ],
+  "instrumentVersions": [
+    {
+      "id": "version-demo-diary-en-1",
+      "instrumentId": "demo-daily-symptom-diary",
+      "name": "Daily Symptom Diary (Demo)",
+      "type": "PRO",
+      "versionNumber": 1,
+      "language": "en",
+      "status": "released",
+      "definitionFile": "daily-symptom-diary.json"
+    },
+    {
+      "id": "version-demo-clinro-en-1",
+      "instrumentId": "demo-clinician-functioning-rating",
+      "name": "Clinician Rating of Daily Functioning (Demo)",
+      "type": "ClinRO",
+      "versionNumber": 1,
+      "language": "en",
+      "status": "released",
+      "definitionFile": "clinician-functioning-rating.json"
+    }
+  ],
+  "responses": [
+    {
+      "id": "response-demo-001",
+      "subjectId": "subject-101-001",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 6,
+        "pain_location": [
+          "back",
+          "leg"
+        ],
+        "pain_interference": "2",
+        "fatigue": "3",
+        "sleep_quality": "poor",
+        "worst_pain_time": "2026-11-02T14:30:00.000Z",
+        "day_note": "Felt stiff in the morning."
+      },
+      "score": 14,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 14,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 4,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-02T20:15:00.000Z",
+      "createdAt": "2026-11-02T20:05:00.000Z",
+      "updatedAt": "2026-11-02T20:15:00.000Z"
+    },
+    {
+      "id": "response-demo-002",
+      "subjectId": "subject-101-002",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 0,
+        "fatigue": "1",
+        "sleep_quality": "good"
+      },
+      "score": 2,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 2,
+          "itemsAnswered": 3,
+          "itemsConsidered": 3
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 0,
+          "itemsAnswered": 1,
+          "itemsConsidered": 1
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-02T20:40:00.000Z",
+      "createdAt": "2026-11-02T20:30:00.000Z",
+      "updatedAt": "2026-11-02T20:40:00.000Z"
+    },
+    {
+      "id": "response-demo-003",
+      "subjectId": "subject-101-001",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 4,
+        "pain_location": [
+          "back"
+        ],
+        "pain_interference": "1",
+        "fatigue": "2",
+        "sleep_quality": "fair",
+        "worst_pain_time": "2026-11-03T09:15:00.000Z"
+      },
+      "score": 9,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 9,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 2.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-03T20:10:00.000Z",
+      "createdAt": "2026-11-03T20:00:00.000Z",
+      "updatedAt": "2026-11-03T20:10:00.000Z"
+    },
+    {
+      "id": "response-demo-004",
+      "subjectId": "subject-101-002",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 3,
+        "pain_location": [
+          "neck"
+        ],
+        "pain_interference": "2",
+        "fatigue": "2",
+        "sleep_quality": "very_good"
+      },
+      "score": 7,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 7,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 2.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-03T20:25:00.000Z",
+      "createdAt": "2026-11-03T20:15:00.000Z",
+      "updatedAt": "2026-11-03T20:25:00.000Z"
+    },
+    {
+      "id": "response-demo-005",
+      "subjectId": "subject-102-001",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 5,
+        "pain_location": [
+          "leg"
+        ],
+        "pain_interference": "2",
+        "fatigue": "1",
+        "sleep_quality": "fair",
+        "worst_pain_time": "2026-11-03T11:00:00.000Z"
+      },
+      "score": 10,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 10,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 3.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-03T21:05:00.000Z",
+      "createdAt": "2026-11-03T20:55:00.000Z",
+      "updatedAt": "2026-11-03T21:05:00.000Z"
+    },
+    {
+      "id": "response-demo-006",
+      "subjectId": "subject-102-002",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 1,
+        "pain_location": [
+          "head"
+        ],
+        "pain_interference": "0",
+        "fatigue": "0",
+        "sleep_quality": "very_good"
+      },
+      "score": 1,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 1,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 0.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-03T21:20:00.000Z",
+      "createdAt": "2026-11-03T21:10:00.000Z",
+      "updatedAt": "2026-11-03T21:20:00.000Z"
+    },
+    {
+      "id": "response-demo-007",
+      "subjectId": "subject-101-003",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 8,
+        "pain_location": [
+          "back"
+        ],
+        "pain_interference": "3",
+        "fatigue": "4",
+        "sleep_quality": "very_poor",
+        "worst_pain_time": "2026-11-04T18:45:00.000Z",
+        "day_note": "A hard day, but managed the walk."
+      },
+      "score": 19,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 19,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 5.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-04T20:30:00.000Z",
+      "createdAt": "2026-11-04T20:20:00.000Z",
+      "updatedAt": "2026-11-04T20:30:00.000Z"
+    },
+    {
+      "id": "response-demo-008",
+      "subjectId": "subject-102-001",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 2,
+        "pain_location": [
+          "leg"
+        ],
+        "pain_interference": "1",
+        "fatigue": "1",
+        "sleep_quality": "good"
+      },
+      "score": 5,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 5,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 1.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-04T20:50:00.000Z",
+      "createdAt": "2026-11-04T20:40:00.000Z",
+      "updatedAt": "2026-11-04T20:50:00.000Z"
+    },
+    {
+      "id": "response-demo-009",
+      "subjectId": "subject-101-003",
+      "instrumentVersionId": "version-demo-diary-en-1",
+      "visitId": "daily_diary",
+      "submittedByRole": "patient",
+      "answers": {
+        "pain_now": 7,
+        "pain_location": [
+          "back",
+          "shoulder"
+        ],
+        "pain_interference": "3",
+        "fatigue": "3",
+        "sleep_quality": "poor"
+      },
+      "score": 16,
+      "scores": [
+        {
+          "ruleId": "symptom_total",
+          "label": "Symptom total (0-22, higher is worse)",
+          "value": 16,
+          "itemsAnswered": 4,
+          "itemsConsidered": 4
+        },
+        {
+          "ruleId": "pain_mean",
+          "label": "Pain domain mean",
+          "value": 5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-05T20:35:00.000Z",
+      "createdAt": "2026-11-05T20:25:00.000Z",
+      "updatedAt": "2026-11-05T20:35:00.000Z"
+    },
+    {
+      "id": "response-demo-010",
+      "subjectId": "subject-101-001",
+      "instrumentVersionId": "version-demo-clinro-en-1",
+      "visitId": "week_4",
+      "submittedByRole": "clinician",
+      "answers": {
+        "mobility": "2",
+        "transfers": "3",
+        "self_care_dressing": "3",
+        "self_care_eating": "4",
+        "communication_expression": "4",
+        "communication_comprehension": "3",
+        "global_rating": "improved"
+      },
+      "score": 2.5,
+      "scores": [
+        {
+          "ruleId": "mobility_domain",
+          "label": "Mobility domain mean (0-4)",
+          "value": 2.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "self_care_domain",
+          "label": "Self-care domain mean (0-4)",
+          "value": 3.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "communication_domain",
+          "label": "Communication domain mean (0-4)",
+          "value": 3.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "functioning_total",
+          "label": "Functioning total (0-24, higher is better)",
+          "value": 19,
+          "itemsAnswered": 6,
+          "itemsConsidered": 6
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-30T15:30:00.000Z",
+      "createdAt": "2026-11-30T15:20:00.000Z",
+      "updatedAt": "2026-11-30T15:30:00.000Z"
+    },
+    {
+      "id": "response-demo-011",
+      "subjectId": "subject-101-002",
+      "instrumentVersionId": "version-demo-clinro-en-1",
+      "visitId": "week_4",
+      "submittedByRole": "clinician",
+      "answers": {
+        "mobility": "1",
+        "transfers": "1",
+        "mobility_aid": "walker",
+        "self_care_dressing": "2",
+        "self_care_eating": "3",
+        "communication_expression": "3",
+        "communication_comprehension": "4",
+        "global_rating": "unchanged"
+      },
+      "score": 1,
+      "scores": [
+        {
+          "ruleId": "mobility_domain",
+          "label": "Mobility domain mean (0-4)",
+          "value": 1,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "self_care_domain",
+          "label": "Self-care domain mean (0-4)",
+          "value": 2.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "communication_domain",
+          "label": "Communication domain mean (0-4)",
+          "value": 3.5,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "functioning_total",
+          "label": "Functioning total (0-24, higher is better)",
+          "value": 14,
+          "itemsAnswered": 6,
+          "itemsConsidered": 6
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-11-30T16:05:00.000Z",
+      "createdAt": "2026-11-30T15:55:00.000Z",
+      "updatedAt": "2026-11-30T16:05:00.000Z"
+    },
+    {
+      "id": "response-demo-012",
+      "subjectId": "subject-102-001",
+      "instrumentVersionId": "version-demo-clinro-en-1",
+      "visitId": "week_4",
+      "submittedByRole": "clinician",
+      "answers": {
+        "mobility": "3",
+        "transfers": "3",
+        "self_care_dressing": "4",
+        "self_care_eating": "4",
+        "communication_expression": "4",
+        "communication_comprehension": "4",
+        "global_rating": "much_improved"
+      },
+      "score": 3,
+      "scores": [
+        {
+          "ruleId": "mobility_domain",
+          "label": "Mobility domain mean (0-4)",
+          "value": 3,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "self_care_domain",
+          "label": "Self-care domain mean (0-4)",
+          "value": 4,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "communication_domain",
+          "label": "Communication domain mean (0-4)",
+          "value": 4,
+          "itemsAnswered": 2,
+          "itemsConsidered": 2
+        },
+        {
+          "ruleId": "functioning_total",
+          "label": "Functioning total (0-24, higher is better)",
+          "value": 22,
+          "itemsAnswered": 6,
+          "itemsConsidered": 6
+        }
+      ],
+      "status": "submitted",
+      "submittedAt": "2026-12-01T15:45:00.000Z",
+      "createdAt": "2026-12-01T15:35:00.000Z",
+      "updatedAt": "2026-12-01T15:45:00.000Z"
+    }
+  ]
+}
