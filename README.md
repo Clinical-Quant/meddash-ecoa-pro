@@ -13,14 +13,14 @@ It covers the four outcome assessment types:
 
 ## Status
 
-Step S1 of 8 is built: foundation only (architecture, data model, database schema, repo skeleton). The working modules land step by step per the map below.
+Steps S1 and S2 of 8 are built: the foundation (architecture, data model, database schema) and the instrument engine (definition format, branching and scoring runtime, demo instruments, tests). The remaining modules land step by step per the map below.
 
 ## Module map
 
 | Step | Module | Contents |
 |---|---|---|
-| S1 | Foundation | Repo, architecture note, data model, audit-trail design |
-| S2 | Instrument engine | Questionnaire builder: PRO diary, ClinRO form, NRS/VAS scales, branching logic, visit windows, scoring |
+| S1 | Foundation | Repo, architecture note, data model, audit-trail design - built |
+| S2 | Instrument engine | Questionnaire builder: PRO diary, ClinRO form, NRS/VAS scales, branching logic, visit windows, scoring - built |
 | S3 | Patient app | Diary entry, reminders, offline entry, compliance view |
 | S4 | Site portal | Subject management, ClinRO entry, query/issue log |
 | S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off |
@@ -44,6 +44,16 @@ It exists so the end-to-end eCOA workflow - instrument configuration, branching 
 
 See [docs/architecture.md](docs/architecture.md) and [docs/data-model.md](docs/data-model.md).
 
+## Instrument engine (S2)
+
+The engine in `app/engine/` defines instruments as data (the content of an `instrument_version.structure`): items of seven types (Likert, NRS, VAS, single-choice, multi-choice, free-text, date/time), branching rules expressed as data, scoring rules (sums, means, domain subscores, reversed items, prorated missing data) and visit windows. A small pure-function runtime evaluates branching and computes scores. Two demo instruments ship in `demo-data/`: a daily symptom diary (PRO) and a clinician rating of daily functioning (ClinRO). Full documentation: [docs/instrument-engine.md](docs/instrument-engine.md).
+
+Run the engine tests (Node 24, no dependencies to install):
+
+```
+node --test app/engine/engine.test.ts
+```
+
 ## Deploy overview
 
 Full deploy guide lands at S7. In outline:
@@ -59,12 +69,13 @@ Full deploy guide lands at S7. In outline:
 |---|---|
 | `app/patient` | Patient-facing diary app (S3) |
 | `app/site` | Site and clinician portal (S4) |
-| `app/sponsor` | Sponsor and coordinator dashboard (S2, S5) |
+| `app/sponsor` | Sponsor and coordinator dashboard (S5) |
+| `app/engine` | Instrument engine: definition format, runtime, tests (S2) |
 | `db` | Postgres/Supabase schema |
-| `docs` | Architecture and data model |
+| `docs` | Architecture, data model and instrument engine |
 | `uat` | UAT scripts, run logs, validation records (S6) |
 | `sop` | Standard operating procedures, including device provisioning (S6) |
-| `demo-data` | Demo study and sample data, no PHI (S7) |
+| `demo-data` | Demo instruments (S2) and demo study sample data, no PHI (S7) |
 
 ## License
 
