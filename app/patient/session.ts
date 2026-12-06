@@ -90,7 +90,8 @@ export interface ResponseRecord {
   subjectId: string;
   instrumentVersionId: string;
   visitId: string | null;
-  submittedByRole: "patient";
+  /** The data model allows patient, clinician and observer; the patient app submits as patient, the site portal (S4) reuses this shape as clinician. */
+  submittedByRole: "patient" | "clinician" | "observer";
   answers: AnswerSet;
   score: number | null;
   scores: ScoreResult[];
@@ -149,7 +150,7 @@ export function validateSession(session: DiarySession): string[] {
 export function submitSession(
   session: DiarySession,
   nowIso: string,
-  options?: { id?: string },
+  options?: { id?: string; submittedByRole?: ResponseRecord["submittedByRole"] },
 ): ResponseRecord {
   if (session.submittedRecord) throw new Error("Session is already submitted");
   const problems = validateSession(session);
@@ -170,7 +171,7 @@ export function submitSession(
     subjectId: session.task.subjectId,
     instrumentVersionId: session.task.instrumentVersionId,
     visitId: session.task.visitId,
-    submittedByRole: "patient",
+    submittedByRole: options?.submittedByRole ?? "patient",
     answers,
     score: scores.length > 0 ? scores[0].value : null,
     scores,
