@@ -13,7 +13,7 @@ It covers the four outcome assessment types:
 
 ## Status
 
-Steps S1 and S2 of 8 are built: the foundation (architecture, data model, database schema) and the instrument engine (definition format, branching and scoring runtime, demo instruments, tests). The remaining modules land step by step per the map below.
+Steps S1, S2 and S3 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests) and the patient app (diary flow, offline outbox, reminders, compliance). The remaining modules land step by step per the map below.
 
 ## Module map
 
@@ -21,7 +21,7 @@ Steps S1 and S2 of 8 are built: the foundation (architecture, data model, databa
 |---|---|---|
 | S1 | Foundation | Repo, architecture note, data model, audit-trail design - built |
 | S2 | Instrument engine | Questionnaire builder: PRO diary, ClinRO form, NRS/VAS scales, branching logic, visit windows, scoring - built |
-| S3 | Patient app | Diary entry, reminders, offline entry, compliance view |
+| S3 | Patient app | Diary entry, reminders, offline entry, compliance view - built |
 | S4 | Site portal | Subject management, ClinRO entry, query/issue log |
 | S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off |
 | S6 | UAT and validation kit | UAT script library, execution log, validation record templates, device-provisioning SOP and register template |
@@ -54,6 +54,16 @@ Run the engine tests (Node 24, no dependencies to install):
 node --test app/engine/engine.test.ts
 ```
 
+## Patient app (S3)
+
+The patient app in `app/patient/` is the diary completion flow as testable logic on top of the engine: a session model that turns an instrument and an anchor date into today's diary task (window, open/closed state), a completion flow that steps through visible items only and produces a response record shaped like the `response` table, an offline outbox that queues submitted responses and drains them in order when connectivity returns, computed reminders (window open, before close, missed), and a compliance view (scheduled vs completed vs missed). Full documentation: [docs/patient-app.md](docs/patient-app.md).
+
+Run the patient app tests:
+
+```
+node --test app/patient/patient.test.ts
+```
+
 ## Deploy overview
 
 Full deploy guide lands at S7. In outline:
@@ -72,7 +82,7 @@ Full deploy guide lands at S7. In outline:
 | `app/sponsor` | Sponsor and coordinator dashboard (S5) |
 | `app/engine` | Instrument engine: definition format, runtime, tests (S2) |
 | `db` | Postgres/Supabase schema |
-| `docs` | Architecture, data model and instrument engine |
+| `docs` | Architecture, data model, instrument engine and patient app |
 | `uat` | UAT scripts, run logs, validation records (S6) |
 | `sop` | Standard operating procedures, including device provisioning (S6) |
 | `demo-data` | Demo instruments (S2) and demo study sample data, no PHI (S7) |
