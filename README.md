@@ -13,7 +13,7 @@ It covers the four outcome assessment types:
 
 ## Status
 
-Steps S1, S2 and S3 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests) and the patient app (diary flow, offline outbox, reminders, compliance). The remaining modules land step by step per the map below.
+Steps S1, S2, S3 and S4 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests), the patient app (diary flow, offline outbox, reminders, compliance) and the site portal (subject management, ClinRO entry, query log). The remaining modules land step by step per the map below.
 
 ## Module map
 
@@ -22,7 +22,7 @@ Steps S1, S2 and S3 of 8 are built: the foundation (architecture, data model, da
 | S1 | Foundation | Repo, architecture note, data model, audit-trail design - built |
 | S2 | Instrument engine | Questionnaire builder: PRO diary, ClinRO form, NRS/VAS scales, branching logic, visit windows, scoring - built |
 | S3 | Patient app | Diary entry, reminders, offline entry, compliance view - built |
-| S4 | Site portal | Subject management, ClinRO entry, query/issue log |
+| S4 | Site portal | Subject management, ClinRO entry, query/issue log - built |
 | S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off |
 | S6 | UAT and validation kit | UAT script library, execution log, validation record templates, device-provisioning SOP and register template |
 | S7 | Data and docs | Data-transfer exports (CSV, CDISC-shaped), eTMF index export, full deploy guide, demo study with sample data, one-command deploy |
@@ -64,6 +64,16 @@ Run the patient app tests:
 node --test app/patient/patient.test.ts
 ```
 
+## Site portal (S4)
+
+The site portal in `app/site/` is the logic layer for site staff and clinicians: a subject registry (enrolment of code-only demo subjects, a per-site listing with each visit's schedule state - upcoming, open, completed or missed - and completion or withdrawal, every change recorded in an audit-shaped trail), the ClinRO entry flow (the patient session module reused, with responses recorded as submitted by a clinician), and the data-query log (field-level queries against a subject, a response or a single item, moving through open, answered and closed with a full status history). The query shape is a documented extension: the S1 data model has no query table and the schema is unchanged. Full documentation: [docs/site-portal.md](docs/site-portal.md).
+
+Run the site portal tests:
+
+```
+node --test app/site/site.test.ts
+```
+
 ## Deploy overview
 
 Full deploy guide lands at S7. In outline:
@@ -82,7 +92,7 @@ Full deploy guide lands at S7. In outline:
 | `app/sponsor` | Sponsor and coordinator dashboard (S5) |
 | `app/engine` | Instrument engine: definition format, runtime, tests (S2) |
 | `db` | Postgres/Supabase schema |
-| `docs` | Architecture, data model, instrument engine and patient app |
+| `docs` | Architecture, data model, instrument engine, patient app and site portal |
 | `uat` | UAT scripts, run logs, validation records (S6) |
 | `sop` | Standard operating procedures, including device provisioning (S6) |
 | `demo-data` | Demo instruments (S2) and demo study sample data, no PHI (S7) |
