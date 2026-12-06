@@ -13,7 +13,7 @@ It covers the four outcome assessment types:
 
 ## Status
 
-Steps S1, S2, S3 and S4 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests), the patient app (diary flow, offline outbox, reminders, compliance) and the site portal (subject management, ClinRO entry, query log). The remaining modules land step by step per the map below.
+Steps S1, S2, S3, S4 and S5 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests), the patient app (diary flow, offline outbox, reminders, compliance), the site portal (subject management, ClinRO entry, query log) and the translation workflow (string extraction, ISPOR step tracker, screenshot review). The remaining modules land step by step per the map below.
 
 ## Module map
 
@@ -23,7 +23,7 @@ Steps S1, S2, S3 and S4 of 8 are built: the foundation (architecture, data model
 | S2 | Instrument engine | Questionnaire builder: PRO diary, ClinRO form, NRS/VAS scales, branching logic, visit windows, scoring - built |
 | S3 | Patient app | Diary entry, reminders, offline entry, compliance view - built |
 | S4 | Site portal | Subject management, ClinRO entry, query/issue log - built |
-| S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off |
+| S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off - built |
 | S6 | UAT and validation kit | UAT script library, execution log, validation record templates, device-provisioning SOP and register template |
 | S7 | Data and docs | Data-transfer exports (CSV, CDISC-shaped), eTMF index export, full deploy guide, demo study with sample data, one-command deploy |
 | S8 | Launch pack | GitHub release v0.1, launch posts, explainer |
@@ -74,6 +74,16 @@ Run the site portal tests:
 node --test app/site/site.test.ts
 ```
 
+## Translation workflow (S5)
+
+The translation workflow in `app/i18n/` takes an instrument from its source language to a validated target-language version, following the ISPOR linguistic validation process. String extraction pulls every translatable string out of a definition (instrument title, item labels and instructions, option labels) into `translation_string` records with stable keys derived from item and option ids - the demo diary produces 30. The ISPOR tracker moves a language version through eight steps in fixed order (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, clinician review, proofreading, screenshot review); a step cannot move before the one before it completes, and the version counts as validated only when every step is complete. The screenshot review is a six-check rendered-screen checklist (truncation, line breaks, character set, right-to-left layout, branching visibility, scoring labels) whose sign-off requires every check recorded and none failing, and the workflow's screenshot_review step cannot complete without it. A worked example - the demo diary in French, mid-workflow - ships in `demo-data/daily-symptom-diary-fr-translation.json`. The checklist shape is a documented extension: the S1 data model has no checklist table and the schema is unchanged. Full documentation: [docs/translation-workflow.md](docs/translation-workflow.md).
+
+Run the translation workflow tests:
+
+```
+node --test app/i18n/i18n.test.ts
+```
+
 ## Deploy overview
 
 Full deploy guide lands at S7. In outline:
@@ -89,13 +99,14 @@ Full deploy guide lands at S7. In outline:
 |---|---|
 | `app/patient` | Patient-facing diary app (S3) |
 | `app/site` | Site and clinician portal (S4) |
-| `app/sponsor` | Sponsor and coordinator dashboard (S5) |
+| `app/sponsor` | Sponsor and coordinator dashboard |
 | `app/engine` | Instrument engine: definition format, runtime, tests (S2) |
+| `app/i18n` | Translation workflow: string extraction, ISPOR tracker, screenshot review (S5) |
 | `db` | Postgres/Supabase schema |
-| `docs` | Architecture, data model, instrument engine, patient app and site portal |
+| `docs` | Architecture, data model, instrument engine, patient app, site portal and translation workflow |
 | `uat` | UAT scripts, run logs, validation records (S6) |
 | `sop` | Standard operating procedures, including device provisioning (S6) |
-| `demo-data` | Demo instruments (S2) and demo study sample data, no PHI (S7) |
+| `demo-data` | Demo instruments (S2), the French translation worked example (S5) and demo study sample data, no PHI (S7) |
 
 ## License
 
