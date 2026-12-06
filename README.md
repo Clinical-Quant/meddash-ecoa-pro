@@ -13,7 +13,7 @@ It covers the four outcome assessment types:
 
 ## Status
 
-Steps S1, S2, S3, S4 and S5 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests), the patient app (diary flow, offline outbox, reminders, compliance), the site portal (subject management, ClinRO entry, query log) and the translation workflow (string extraction, ISPOR step tracker, screenshot review). The remaining modules land step by step per the map below.
+Steps S1, S2, S3, S4, S5 and S6 of 8 are built: the foundation (architecture, data model, database schema), the instrument engine (definition format, branching and scoring runtime, demo instruments, tests), the patient app (diary flow, offline outbox, reminders, compliance), the site portal (subject management, ClinRO entry, query log), the translation workflow (string extraction, ISPOR step tracker, screenshot review) and the UAT and validation kit (script library, execution log, traceability matrix, device-provisioning SOP). The remaining modules land step by step per the map below.
 
 ## Module map
 
@@ -24,7 +24,7 @@ Steps S1, S2, S3, S4 and S5 of 8 are built: the foundation (architecture, data m
 | S3 | Patient app | Diary entry, reminders, offline entry, compliance view - built |
 | S4 | Site portal | Subject management, ClinRO entry, query/issue log - built |
 | S5 | Translation workflow | String management per language, ISPOR step tracker (forward translation, reconciliation, back translation, harmonisation, cognitive debriefing, proof), screenshot-review checklist with sign-off - built |
-| S6 | UAT and validation kit | UAT script library, execution log, validation record templates, device-provisioning SOP and register template |
+| S6 | UAT and validation kit | UAT script library, execution log, validation record templates, device-provisioning SOP and register template - built |
 | S7 | Data and docs | Data-transfer exports (CSV, CDISC-shaped), eTMF index export, full deploy guide, demo study with sample data, one-command deploy |
 | S8 | Launch pack | GitHub release v0.1, launch posts, explainer |
 
@@ -84,6 +84,16 @@ Run the translation workflow tests:
 node --test app/i18n/i18n.test.ts
 ```
 
+## UAT and validation kit (S6)
+
+The kit in `uat/` holds 24 UAT scripts - six per built module area (instrument engine, patient app, site portal, translation workflow) - in a fixed field set shaped on the `uat_script` table, each traced to the plan requirement it covers. Twenty scripts map to the automated module suites; the execution log in `uat/execution-log.md` records the run of 2026-12-06 (36 automated tests, 36 pass) against those scripts, shaped on the `uat_run` table, with a blank run-record template for future executions. The four remaining scripts are manual by design (clinician content review, on-device walkthrough, monitor audit review, native-speaker debriefing) and are recorded as not executed - no pass is claimed for them. `uat/traceability.md` traces every S1 to S5 requirement area to its scripts and tests, with the gaps stated plainly: no coverage executes against a live database, reminders are computed but never delivered, and the query and screenshot-checklist shapes are documented extensions without schema tables. The device-provisioning SOP in `sop/device-provisioning.md` covers the `device_register` lifecycle from stock to retirement, with a worked example register in `demo-data/device-register-demo.csv`.
+
+Run the full automated evidence base:
+
+```
+node --test app/engine/engine.test.ts app/patient/patient.test.ts app/site/site.test.ts app/i18n/i18n.test.ts
+```
+
 ## Deploy overview
 
 Full deploy guide lands at S7. In outline:
@@ -106,7 +116,7 @@ Full deploy guide lands at S7. In outline:
 | `docs` | Architecture, data model, instrument engine, patient app, site portal and translation workflow |
 | `uat` | UAT scripts, run logs, validation records (S6) |
 | `sop` | Standard operating procedures, including device provisioning (S6) |
-| `demo-data` | Demo instruments (S2), the French translation worked example (S5) and demo study sample data, no PHI (S7) |
+| `demo-data` | Demo instruments (S2), the French translation worked example (S5), the demo device register (S6) and demo study sample data, no PHI (S7) |
 
 ## License
 
